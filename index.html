@@ -1,0 +1,201 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareBridge Clinic – Booking Dashboard</title>
+<link rel="stylesheet" href="Styles.css">
+</head>
+<body data-page="home">
+
+<header><div class="w"><div class="top">
+  <a class="brand" href="#home" aria-label="CareBridge Clinic home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0e9f8e"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff"/></svg>
+    <div class="logo">CARE<b>BRIDGE</b><small>CLINIC</small></div>
+  </a>
+  <nav class="links" id="nav">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#dashboard" data-p="dashboard">Dashboard</a>
+    <a href="#about" data-p="about">About</a>
+    <a href="#services" data-p="services">Services</a>
+    <a href="#contact" data-p="contact">Contact</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></div></header>
+
+<main class="w">
+
+<!-- HOME -->
+<div class="page" id="p-home">
+  <section class="hero">
+    <div class="in">
+      <span class="tag">SECURE · SIMPLE · ALL IN ONE</span>
+      <h1>Appointments, reminders and patient records in <em>one secure place</em></h1>
+      <p>Book visits, send reminders and keep patient records organised, so your team spends less time on admin and more time on care.</p>
+      <a class="btn" href="#dashboard">Open dashboard →</a>
+      <a class="btn alt" href="#services">Our services</a>
+    </div>
+  </section>
+  <div class="feat">
+    <div><img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=700&q=70" alt="Calendar booking" loading="lazy"><h3>📅 Appointments</h3><p>Book, confirm and track every visit in one calendar view.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=700&q=70" alt="Reminders" loading="lazy"><h3>🔔 Reminders</h3><p>Send patients a WhatsApp or SMS reminder in one tap.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=70" alt="Patient records" loading="lazy"><h3>🗂️ Patient records</h3><p>Keep contact details, history and notes in one place.</p></div>
+  </div>
+  <section class="promo">
+    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=70" alt="Doctor with patient" loading="lazy">
+    <div><span class="tag">FOR YOUR TEAM</span><h2>Less paperwork. More patients seen.</h2><p>Reception, nurses and doctors all work from the same up-to-date schedule.</p><a class="btn" href="#dashboard" style="align-self:flex-start">Try the dashboard</a></div>
+  </section>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="p-dashboard">
+  <div id="lock" class="lock">
+    <div class="lockbox">
+      <div style="font-size:2.4rem">🔒</div>
+      <h2>Staff sign‑in</h2>
+      <p>Enter your staff PIN to open the dashboard.</p>
+      <input class="f" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="off">
+      <p class="err" id="pinerr"></p>
+      <button class="btn" id="unlock" style="width:100%">Unlock</button>
+      <small>Demo PIN: 1234</small>
+    </div>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="dtop"><h1>Clinic dashboard</h1><button class="btn alt dark" id="lockBtn">🔒 Lock</button></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="overview">Overview</button>
+      <button class="tab" data-t="appts">Appointments</button>
+      <button class="tab" data-t="rem">Reminders</button>
+      <button class="tab" data-t="pts">Patients</button>
+    </div>
+
+    <section class="tp on" id="t-overview">
+      <div class="stats">
+        <div><b id="sToday">0</b>Today’s appointments</div>
+        <div><b id="sUp">0</b>Upcoming</div>
+        <div><b id="sPts">0</b>Patients</div>
+        <div><b id="sRem">0</b>Reminders to send</div>
+      </div>
+      <h2 class="sec-t">Next appointments</h2>
+      <div id="nextList"></div>
+    </section>
+
+    <section class="tp" id="t-appts">
+      <div class="panel">
+        <h3>Book an appointment</h3>
+        <div class="fgrid">
+          <input class="f" id="aName" placeholder="Patient name" list="ptList">
+          <datalist id="ptList"></datalist>
+          <input class="f" id="aPhone" type="tel" placeholder="Phone number">
+          <input class="f" id="aDate" type="date">
+          <input class="f" id="aTime" type="time">
+          <select class="f" id="aSvc"></select>
+          <input class="f" id="aNote" placeholder="Reason / note">
+        </div>
+        <p class="err" id="aErr"></p>
+        <button class="btn" id="aAdd">Book appointment</button>
+      </div>
+      <h2 class="sec-t">All appointments</h2>
+      <div id="apptList"></div>
+    </section>
+
+    <section class="tp" id="t-rem">
+      <div class="panel"><h3>Appointment reminders</h3>
+        <p style="color:#5b6b72">Upcoming visits in the next 48 hours. Tap to send a reminder on WhatsApp.</p></div>
+      <div id="remList"></div>
+    </section>
+
+    <section class="tp" id="t-pts">
+      <div class="panel">
+        <h3>Add patient record</h3>
+        <div class="fgrid">
+          <input class="f" id="pName" placeholder="Full name">
+          <input class="f" id="pPhone" type="tel" placeholder="Phone number">
+          <input class="f" id="pDob" type="date" title="Date of birth">
+          <select class="f" id="pGender"><option>Female</option><option>Male</option><option>Other</option></select>
+          <input class="f" id="pAddr" placeholder="Address">
+          <input class="f" id="pNotes" placeholder="Allergies / medical notes">
+        </div>
+        <p class="err" id="pErr"></p>
+        <button class="btn" id="pAdd">Save patient</button>
+      </div>
+      <input class="f" id="pSearch" placeholder="Search patients by name or phone…" style="margin:16px 0">
+      <div id="ptsList"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=70')"><h1>About CareBridge Clinic</h1></div>
+  <div class="two">
+    <div>
+      <h2 style="margin-bottom:12px">Care that starts with good organisation</h2>
+      <p>CareBridge Clinic brings appointments, reminders and patient records together so patients are seen on time and nothing gets lost.</p>
+      <p>Our team of doctors and nurses focus on you. The dashboard handles the scheduling, follow-ups and record keeping behind the scenes.</p>
+      <p>Every patient record is kept private and accessible only to authorised staff.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=70" alt="Friendly medical team" loading="lazy">
+  </div>
+  <div class="stats three"><div><b>On time</b>Scheduled visits</div><div><b>Private</b>Records kept safe</div><div><b>Caring</b>Experienced team</div></div>
+  <h2 class="sec-t">Our clinic</h2>
+  <div class="feat">
+    <div><img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=600&q=70" alt="Reception" loading="lazy"><p>🏥 Reception</p></div>
+    <div><img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=600&q=70" alt="Consultation room" loading="lazy"><p>🩺 Consultation rooms</p></div>
+    <div><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=70" alt="Laboratory" loading="lazy"><p>🔬 Laboratory</p></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="p-services">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1400&q=70')"><h1>Our Services</h1></div>
+  <div class="svc" id="svcGrid"></div>
+  <section class="promo">
+    <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?auto=format&fit=crop&w=900&q=70" alt="Clinic reception" loading="lazy">
+    <div><span class="tag">BOOK NOW</span><h2>Ready to see a doctor?</h2><p>Call or message us to book, or let our team schedule you from the dashboard.</p><a class="btn" href="#contact" style="align-self:flex-start">Book an appointment</a></div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=70')"><h1>Contact Us</h1></div>
+  <div class="cgrid">
+    <div class="info">
+      <img class="cimg" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=70" alt="Our clinic team" loading="lazy">
+      <div><span class="i">📍</span><div><b>Address</b><br>Your clinic address here, Lagos, Nigeria</div></div>
+      <div><span class="i">📞</span><div><b>Phone / WhatsApp</b><br><a href="tel:+2340000000000" id="phoneLink">+234 000 000 0000</a></div></div>
+      <div><span class="i">🕐</span><div><b>Hours</b><br>Mon – Sat: 8:00 AM – 6:00 PM<br>Emergency: 24 hours</div></div>
+      <div><span class="i">✉️</span><div><b>Email</b><br><a href="mailto:hello@carebridgeclinic.com">hello@carebridgeclinic.com</a></div></div>
+    </div>
+    <div class="map">
+      <iframe title="Clinic location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Lagos,Nigeria&amp;output=embed"></iframe>
+    </div>
+  </div>
+  <div class="panel" style="margin-bottom:30px">
+    <h3>Send us a message</h3>
+    <input class="f" id="cn" placeholder="Your name" style="margin:10px 0">
+    <input class="f" id="cm" type="email" placeholder="Email (optional)" style="margin-bottom:10px">
+    <textarea class="f" id="ct" rows="4" placeholder="How can we help?" style="margin-bottom:10px"></textarea>
+    <button class="btn" id="cs">Send via WhatsApp</button>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div>
+      <a class="brand" href="#home"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0e9f8e"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff"/></svg><div class="logo">CARE<b>BRIDGE</b><small>CLINIC</small></div></a>
+      <p style="font-size:.9rem;line-height:1.5">Appointments, reminders and patient records in one secure place.</p>
+    </div>
+    <div><h4>Explore</h4><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><h4>Hours</h4><p style="font-size:.9rem">Mon – Sat<br>8:00 AM – 6:00 PM<br>Emergency 24/7</p></div>
+    <div><h4>Get in touch</h4><a href="#contact">+234 000 000 0000</a><a href="mailto:hello@carebridgeclinic.com">hello@carebridgeclinic.com</a><a href="#contact">Find us on the map</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> CareBridge Clinic. All rights reserved.</div>
+</div></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
